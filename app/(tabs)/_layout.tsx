@@ -1,33 +1,59 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Ionicons, Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        headerShown: true,
+        headerTitleAlign: 'left',
+
+        tabBarActiveTintColor: '#0084ff',
+        tabBarInactiveTintColor: '#999',
+
+        tabBarStyle: {
+          height: 65,
+          paddingBottom: 6,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+        },
+      }}
+    >
+      {/* 💬 Messenger */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Messenger',
+          tabBarLabel: 'Messenger', // ⭐ ชื่อล่าง
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="chatbubble" size={size} color={color} />
+          ),
         }}
       />
+
+      {/* 📚 สตอรี่ */}
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'สตอรี่',
+          tabBarLabel: 'สตอรี่', // ⭐ ชื่อล่าง
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="layers" size={size} color={color} />
+          ),
+        }}
+      />
+
+      {/* ☰ เมนู */}
+      <Tabs.Screen
+        name="id"
+        options={{
+          title: 'แชท',
+          tabBarLabel: 'แชท', // ⭐ ชื่อล่าง
+          tabBarIcon: ({ color, size }) => (
+            <MaterialCommunityIcons name="menu" size={size} color={color} />
+          ),
         }}
       />
     </Tabs>
